@@ -20,7 +20,7 @@ frontend/playwright-report/
 data/public/
 .mlflow/
 mlruns/
-models/
+/models/
 reports/
 
 # Local configuration and secrets
