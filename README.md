@@ -1,5 +1,7 @@
 # Predictive maintenance MLOps: turbofan remaining useful life
 
+[![ci](https://github.com/nathaniel-t-stoddard/mlops-predictive-maintenance/actions/workflows/ci.yml/badge.svg)](https://github.com/nathaniel-t-stoddard/mlops-predictive-maintenance/actions/workflows/ci.yml)
+
 A complete model lifecycle around one prediction: **how many more flights can this engine make before it
 needs a shop visit?** Telemetry streams in, two models score every flight cycle (the champion decides, the
 challenger runs in shadow), a monitor watches for drift, retraining is queued when the fleet flies somewhere

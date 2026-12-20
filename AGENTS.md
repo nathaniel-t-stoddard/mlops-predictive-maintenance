@@ -103,6 +103,8 @@ Ports: web 3105, API 8105, Postgres 5405, MLflow 9501. Local runs without compos
 - **asyncpg + `RETURNING` + executemany** does not work; batch inserts use one `unnest()` statement.
 - **Integration tests** set env vars and clear `get_settings`/`get_engine` caches; asyncpg connections
   cannot cross pytest event loops, hence the per-test `engines` fixture.
+- **Ignore rules are anchored.** `/models/` (exported models) once also matched `frontend/app/models/`, so
+  the Models page was never committed and only CI noticed. Anchor new ignore patterns to their folder.
 - **Next.js** in this repo is newer than most training data: read `frontend/AGENTS.md` and
   `node_modules/next/dist/docs/` before using an unfamiliar API.
 
@@ -111,11 +113,10 @@ Ports: web 3105, API 8105, Postgres 5405, MLflow 9501. Local runs without compos
 Done and verified locally: training, registry and gate, serving with shadow mode, drift monitor and
 retraining worker, web app (Fleet, Engine, Models, Monitoring, Evaluation), 34 Python tests (83% coverage
 on ml/serving/monitoring/api), 5 Vitest, 5 Playwright, eval on FD001-FD004 (8/8 gates), bench, Terraform
-validated, compose images built.
+validated, compose images built. CI passes on GitHub (every job); keep it green.
 
 Not done / known gaps:
 
-- CI has not run on GitHub yet (workflow written, never executed remotely); expect first-run fixes.
 - Not deployed. The hosted path is documented in `docs/runbook.md`; it needs a GCP project and Postgres.
 - Multi-condition subsets (FD002/FD004) trail published results; ideas: condition-aware features,
   per-regime models, or the CNN with regime embeddings. Gate and eval will tell you if it helps.
