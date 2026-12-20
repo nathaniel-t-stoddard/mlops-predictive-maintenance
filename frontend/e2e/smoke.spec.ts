@@ -3,6 +3,9 @@ import { expect, type Page, test } from "@playwright/test";
 // Runs against a seeded stack (make up, or make db seed dev-api dev-web). Assertions avoid states a
 // reviewer can change by hand (scheduled shop visits, acknowledged alerts, promotions).
 async function asPersona(page: Page, username: string, path = "/") {
+  // Browser errors end up in the CI log, so a page that fails to render says why.
+  page.on("pageerror", (e) => console.error(`[pageerror] ${path}: ${e.message}`));
+  page.on("console", (m) => m.type() === "error" && console.error(`[console] ${path}: ${m.text()}`));
   await page.addInitScript((u) => window.localStorage.setItem("pdm.persona", u), username);
   await page.goto(path);
 }
