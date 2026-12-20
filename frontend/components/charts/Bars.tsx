@@ -7,8 +7,7 @@ export function ContributionBars({ items, cap }: { items: Contribution[]; cap: n
   const other = items.find((i) => i.feature === "other");
   const parts = items.filter((i) => i.feature !== "baseline" && i.feature !== "other");
   const max = Math.max(...parts.map((p) => Math.abs(p.contribution)), 1);
-  const total =
-    (base?.contribution ?? 0) + (other?.contribution ?? 0) + parts.reduce((s, p) => s + p.contribution, 0);
+  const total = (base?.contribution ?? 0) + (other?.contribution ?? 0) + parts.reduce((s, p) => s + p.contribution, 0);
   return (
     <div>
       <p className="mb-3 text-muted text-xs">
@@ -52,8 +51,8 @@ export function ContributionBars({ items, cap }: { items: Contribution[]; cap: n
             <span className="num">{other.contribution.toFixed(1)}</span>.
           </>
         ) : null}{" "}
-        All effects together give{" "}
-        <span className="num text-text">{Math.min(Math.max(total, 0), cap).toFixed(0)}</span> cycles.
+        All effects together give <span className="num text-text">{Math.min(Math.max(total, 0), cap).toFixed(0)}</span>{" "}
+        cycles.
       </p>
     </div>
   );
