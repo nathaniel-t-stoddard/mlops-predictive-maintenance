@@ -1,0 +1,307 @@
+{
+ "generated_at": "2026-12-20T16:15:20+00:00",
+ "command": "pdm-eval",
+ "hardware": "arm64, 11 cores, Darwin",
+ "data": "NASA C-MAPSS",
+ "accuracy": {
+  "FD001": {
+   "test_engines": 100,
+   "fit_engines": 80,
+   "regimes": 1,
+   "sensors": [
+    "s2",
+    "s3",
+    "s4",
+    "s7",
+    "s8",
+    "s9",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s20",
+    "s21"
+   ],
+   "train_seconds": {
+    "linear": 0.0,
+    "lgbm": 189.2,
+    "cnn": 15.4
+   },
+   "models": {
+    "naive": {
+     "rmse": 41.56939378918101,
+     "nasa_score": 11291.493128404163,
+     "late_share": 0.4
+    },
+    "linear": {
+     "rmse": 17.34337321609826,
+     "nasa_score": 442.7045900725018,
+     "late_share": 0.29,
+     "engines": 100
+    },
+    "lgbm": {
+     "rmse": 13.181381348189031,
+     "nasa_score": 241.6269969935524,
+     "late_share": 0.19,
+     "engines": 100
+    },
+    "cnn": {
+     "rmse": 15.360758383964177,
+     "nasa_score": 384.1865766798167,
+     "late_share": 0.19,
+     "engines": 100
+    }
+   }
+  },
+  "FD002": {
+   "test_engines": 259,
+   "fit_engines": 208,
+   "regimes": 6,
+   "sensors": [
+    "s2",
+    "s3",
+    "s4",
+    "s7",
+    "s8",
+    "s9",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s20",
+    "s21"
+   ],
+   "train_seconds": {
+    "linear": 0.1,
+    "lgbm": 22.7,
+    "cnn": 33.1
+   },
+   "models": {
+    "naive": {
+     "rmse": 54.29845176993023,
+     "nasa_score": 138228.9341897972,
+     "late_share": 0.4092664092664093
+    },
+    "linear": {
+     "rmse": 28.514283402120796,
+     "nasa_score": 11768.453559050304,
+     "late_share": 0.2548262548262548,
+     "engines": 259
+    },
+    "lgbm": {
+     "rmse": 25.535024877107436,
+     "nasa_score": 7130.78883412459,
+     "late_share": 0.1776061776061776,
+     "engines": 259
+    },
+    "cnn": {
+     "rmse": 28.003400580081568,
+     "nasa_score": 11353.373943073982,
+     "late_share": 0.17374517374517376,
+     "engines": 259
+    }
+   }
+  },
+  "FD003": {
+   "test_engines": 100,
+   "fit_engines": 80,
+   "regimes": 1,
+   "sensors": [
+    "s2",
+    "s3",
+    "s4",
+    "s7",
+    "s8",
+    "s9",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s20",
+    "s21"
+   ],
+   "train_seconds": {
+    "linear": 0.0,
+    "lgbm": 160.8,
+    "cnn": 13.0
+   },
+   "models": {
+    "naive": {
+     "rmse": 41.425006940252885,
+     "nasa_score": 10599.945420040687,
+     "late_share": 0.42
+    },
+    "linear": {
+     "rmse": 18.065651572430646,
+     "nasa_score": 548.3872879555955,
+     "late_share": 0.37,
+     "engines": 100
+    },
+    "lgbm": {
+     "rmse": 13.567224835052373,
+     "nasa_score": 280.33872506304147,
+     "late_share": 0.16,
+     "engines": 100
+    },
+    "cnn": {
+     "rmse": 15.842026979702846,
+     "nasa_score": 576.7133869974587,
+     "late_share": 0.18,
+     "engines": 100
+    }
+   }
+  },
+  "FD004": {
+   "test_engines": 248,
+   "fit_engines": 199,
+   "regimes": 6,
+   "sensors": [
+    "s2",
+    "s3",
+    "s4",
+    "s7",
+    "s8",
+    "s9",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s20",
+    "s21"
+   ],
+   "train_seconds": {
+    "linear": 0.1,
+    "lgbm": 168.6,
+    "cnn": 27.7
+   },
+   "models": {
+    "naive": {
+     "rmse": 55.212514975896354,
+     "nasa_score": 119070.84049833674,
+     "late_share": 0.38306451612903225
+    },
+    "linear": {
+     "rmse": 31.465150245395545,
+     "nasa_score": 9164.403363493328,
+     "late_share": 0.34274193548387094,
+     "engines": 248
+    },
+    "lgbm": {
+     "rmse": 27.070965406077637,
+     "nasa_score": 5460.7480534881415,
+     "late_share": 0.1975806451612903,
+     "engines": 248
+    },
+    "cnn": {
+     "rmse": 27.939827077402473,
+     "nasa_score": 5600.51665689212,
+     "late_share": 0.3185483870967742,
+     "engines": 248
+    }
+   }
+  }
+ },
+ "drift": {
+  "dataset": "FD001",
+  "windows": 200,
+  "engines_per_window": 20,
+  "clean": {
+   "alert_rate": 0.05,
+   "warn_or_alert_rate": 0.28
+  },
+  "bias": {
+   "0.5": 0.0,
+   "1": 0.025,
+   "2": 0.67,
+   "3": 0.97
+  },
+  "new_conditions": {
+   "0.05": 0.075,
+   "0.1": 1.0,
+   "0.25": 1.0,
+   "0.5": 1.0
+  }
+ },
+ "gates": [
+  {
+   "name": "FD001: every model beats the naive baseline",
+   "passed": true,
+   "detail": "worst 17.34 vs naive 41.57"
+  },
+  {
+   "name": "FD002: every model beats the naive baseline",
+   "passed": true,
+   "detail": "worst 28.51 vs naive 54.30"
+  },
+  {
+   "name": "FD003: every model beats the naive baseline",
+   "passed": true,
+   "detail": "worst 18.07 vs naive 41.43"
+  },
+  {
+   "name": "FD004: every model beats the naive baseline",
+   "passed": true,
+   "detail": "worst 31.47 vs naive 55.21"
+  },
+  {
+   "name": "FD001 LightGBM RMSE below 16",
+   "passed": true,
+   "detail": "13.18"
+  },
+  {
+   "name": "drift false alarm rate at most 5%",
+   "passed": true,
+   "detail": "5.0%"
+  },
+  {
+   "name": "3-SD sensor bias detected in at least 90% of windows",
+   "passed": true,
+   "detail": "97%"
+  },
+  {
+   "name": "25% new-condition cycles detected in at least 90% of windows",
+   "passed": true,
+   "detail": "100%"
+  }
+ ],
+ "seconds": 817.0,
+ "literature": {
+  "source": "Peng et al. 2021, Sensors 21(2):418, Tables 7-8 (https://doi.org/10.3390/s21020418)",
+  "rows": [
+   {
+    "method": "DCNN (Li, Ding & Sun 2018)",
+    "dataset": "FD001",
+    "rmse": 12.61,
+    "nasa_score": 274
+   },
+   {
+    "method": "DCNN (Li, Ding & Sun 2018)",
+    "dataset": "FD003",
+    "rmse": 12.64,
+    "nasa_score": 284
+   },
+   {
+    "method": "LSTM (Zheng et al. 2017)",
+    "dataset": "FD001",
+    "rmse": 16.14,
+    "nasa_score": 338
+   },
+   {
+    "method": "LSTM (Zheng et al. 2017)",
+    "dataset": "FD003",
+    "rmse": 16.18,
+    "nasa_score": 852
+   },
+   {
+    "method": "Random forest (as reported there)",
+    "dataset": "FD001",
+    "rmse": 17.91,
+    "nasa_score": 480
+   }
+  ]
+ }
+}

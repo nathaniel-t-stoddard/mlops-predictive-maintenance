@@ -1,0 +1,65 @@
+{
+ "generated_at": "2026-12-20T17:45:31+00:00",
+ "command": "pdm-bench",
+ "hardware": "arm64, 11 cores, Darwin",
+ "models": {
+  "champion": {
+   "version": "2",
+   "kind": "lgbm",
+   "history_cycles": 327,
+   "single_engine": {
+    "p50_ms": 3.54,
+    "p95_ms": 4.28,
+    "p99_ms": 4.89,
+    "n": 300
+   },
+   "batch_100": {
+    "seconds": 0.024,
+    "engines_per_s": 4147.2,
+    "cycles": 21794
+   }
+  },
+  "challenger": {
+   "version": "3",
+   "kind": "cnn",
+   "history_cycles": 327,
+   "single_engine": {
+    "p50_ms": 1.69,
+    "p95_ms": 1.8,
+    "p99_ms": 1.94,
+    "n": 300
+   },
+   "batch_100": {
+    "seconds": 0.006,
+    "engines_per_s": 15687.9,
+    "cycles": 21794
+   }
+  }
+ },
+ "http": {
+  "sequential": {
+   "p50_ms": 10.03,
+   "p95_ms": 12.11,
+   "p99_ms": 13.39,
+   "n": 300
+  },
+  "concurrent": {
+   "clients": 8,
+   "requests": 300,
+   "requests_per_s": 116.6
+  },
+  "mean_history_cycles": 220.5
+ },
+ "ingest": {
+  "fleet": 70,
+  "ticks": 50,
+  "per_tick": {
+   "p50_ms": 146.63,
+   "p95_ms": 197.98,
+   "p99_ms": 213.2,
+   "n": 50
+  },
+  "cycles_per_s": 476.7,
+  "note": "each tick stores one cycle per engine and scores champion and challenger on it"
+ }
+}

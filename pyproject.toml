@@ -1,0 +1,66 @@
+[project]
+name = "mlops-predictive-maintenance"
+version = "0.1.0"
+description = "Workspace root: turbofan remaining-useful-life models, registry, promotion gate, serving and drift monitoring"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[tool.uv.workspace]
+members = ["backend"]
+
+[tool.uv.sources]
+pdm-api = { workspace = true }
+# CPU wheels for PyTorch on Linux (CI and containers); macOS wheels from PyPI are already CPU/MPS.
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[dependency-groups]
+dev = [
+  "ruff>=0.9",
+  "mypy>=1.14",
+  "pytest>=8.3",
+  "pytest-asyncio>=0.25",
+  "pytest-cov>=6.0",
+  "httpx>=0.28",
+  "pandas-stubs>=2.2",
+  "scipy-stubs>=1.15",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["frontend", "**/node_modules"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "S", "ASYNC", "NPY"]
+ignore = ["S101", "S311", "RUF012", "B008", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S105", "S106", "S608", "E501"]
+"backend/alembic/versions/**" = ["E501", "S608"]  # DDL templated from the fixed sensor names
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+plugins = ["pydantic.mypy"]
+files = ["backend/app"]
+exclude = ["tests/", "frontend/"]
+
+[tool.coverage.run]
+concurrency = ["greenlet", "thread"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["backend/tests"]
+pythonpath = ["backend", "."]
+markers = ["integration: requires Postgres", "slow: trains models"]

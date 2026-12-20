@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/*
+ * Powerplant RUL console. Engine-indicating display conventions: a dark slate instrument surface and a colour
+ * code where every colour has one job (DESIGN.md). Cyan is the champion, magenta the challenger, white the
+ * truth, amber caution, red warning, green normal. The RUL tape on the fleet page is the one loud element.
+ */
+@theme {
+  --color-plate: #121a20;
+  --color-panel: #1a252d;
+  --color-panel-2: #22303a;
+  --color-rule: #33434e;
+  --color-text: #e8edf0;
+  --color-muted: #9aabb5;
+  --color-cyan: #5fd4e6;
+  --color-magenta: #e589e5;
+  --color-amber: #f0b429;
+  --color-red: #ff7a6e;
+  --color-green: #6ddc94;
+
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-b612), ui-sans-serif, system-ui, sans-serif;
+
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 20px;
+  --text-xl: 28px;
+  --text-2xl: 44px;
+
+  --radius-md: 6px;
+}
+
+@layer base {
+  html {
+    background: var(--color-plate);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  table {
+    border-collapse: collapse;
+  }
+}
+
+@layer components {
+  .num {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+  }
+  .panel {
+    background: var(--color-panel);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-md);
+  }
+  .btn {
+    border: 1px solid var(--color-cyan);
+    color: var(--color-cyan);
+    border-radius: var(--radius-md);
+    padding: 6px 12px;
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+  .btn:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-cyan) 12%, transparent);
+  }
+  .btn-commit {
+    background: var(--color-cyan);
+    color: var(--color-plate);
+  }
+  .btn-commit:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-cyan) 85%, white);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .field {
+    background: var(--color-panel-2);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-md);
+    padding: 5px 8px;
+    font-size: var(--text-sm);
+  }
+  .data-table th {
+    text-align: left;
+    font-weight: 400;
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .data-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-rule) 55%, transparent);
+    font-size: var(--text-sm);
+  }
+  .data-table .num {
+    white-space: nowrap;
+  }
+  .data-table tbody tr:hover {
+    background: var(--color-panel-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.tape-tick {
+  transition: transform 600ms ease-out;
+}

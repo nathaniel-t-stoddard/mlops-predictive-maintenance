@@ -1,0 +1,17 @@
+# Default gitleaks rules, minus paths that are generated locally and never committed.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Build output and installed dependencies"
+paths = [
+  '''(^|/)node_modules/''',
+  '''(^|/)\.next/''',
+  '''(^|/)\.venv/''',
+  '''(^|/)\.terraform/''',
+  '''(^|/)(test-results|playwright-report)/''',
+]
+
+[[allowlists]]
+description = "Published development defaults (rejected in production by Settings)"
+regexes = ['''dev-only-[a-z0-9-]+''', '''dev-telemetry-token-[a-z0-9-]+''', '''test-telemetry-token-[0-9]+''', '''local-compose-[a-z-]+''']

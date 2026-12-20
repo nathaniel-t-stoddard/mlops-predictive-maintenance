@@ -1,0 +1,19 @@
+# Backend build context is the repo root; send only what backend/Dockerfile copies.
+# models/ and data/public/ stay in the context: the hosted build bakes them in with --build-arg.
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+.git
+.env
+.env.*
+!.env.example
+.mlflow
+mlruns
+frontend
+docs
+!docs/eval
+backend/tests
+infra/terraform
+*.log

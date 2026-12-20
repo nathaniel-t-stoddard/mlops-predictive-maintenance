@@ -1,0 +1,131 @@
+# `docker compose up --build`: Postgres, MLflow, first training run + demo fleet, API, drift monitor,
+# retraining worker, web.
+#   web http://localhost:3105   api http://localhost:8105/docs   mlflow http://localhost:9501
+# Needs the NASA data (`make data-public`) for DATASET=FD001..FD004; DATASET=synthetic needs nothing.
+# Stream telemetry: `docker compose --profile sim run --rm simulator --scenario new_conditions`
+name: pdm
+
+x-serve: &serve
+  build: {context: ., dockerfile: backend/Dockerfile, target: serve}
+  image: pdm-api:latest
+
+x-train: &train
+  build: {context: ., dockerfile: backend/Dockerfile, target: train}
+  image: pdm-train:latest
+
+x-env: &env
+  ENVIRONMENT: ${ENVIRONMENT:-demo}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  DATASET: ${DATASET:-FD001}
+  DATABASE_URL: postgresql+asyncpg://pdm_app:${PDM_APP_PASSWORD:-pdm_app}@db:5432/pdm
+  JWT_SECRET: ${JWT_SECRET:-local-compose-jwt-secret-0123456789abcdef}
+  TELEMETRY_TOKEN: ${TELEMETRY_TOKEN:-local-compose-telemetry-token-0123}
+  MLFLOW_TRACKING_URI: http://mlflow:5000
+  MLFLOW_UI_URL: http://localhost:9501
+  REGISTRY_MODE: mlflow
+  MODELS_DIR: /app/models
+  # No git inside the images: stop MLflow warning about it on every run.
+  GIT_PYTHON_REFRESH: quiet
+  CORS_ORIGINS: '["http://localhost:3105"]'
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      PDM_OWNER_PASSWORD: ${PDM_OWNER_PASSWORD:-pdm_owner}
+      PDM_APP_PASSWORD: ${PDM_APP_PASSWORD:-pdm_app}
+    ports: ["5405:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/db/init-roles.sh:/docker-entrypoint-initdb.d/10-init-roles.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d pdm"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.18.2
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000 --workers 2
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --serve-artifacts --artifacts-destination /mlflow/artifacts
+      --allowed-hosts mlflow,mlflow:5000,localhost,localhost:9501,127.0.0.1:9501
+      --cors-allowed-origins http://localhost:3105,http://localhost:9501
+    ports: ["9501:5000"]
+    volumes: [mlflow:/mlflow]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  bootstrap:
+    <<: *train
+    command: ["/app/backend/docker/bootstrap.sh"]
+    environment:
+      <<: *env
+      DATABASE_OWNER_URL: postgresql+asyncpg://pdm_owner:${PDM_OWNER_PASSWORD:-pdm_owner}@db:5432/pdm
+      TRIALS: ${TRIALS:-25}
+    volumes:
+      - models:/app/models
+      - ./data/public:/app/data/public:ro
+    depends_on:
+      db: {condition: service_healthy}
+      mlflow: {condition: service_healthy}
+
+  api:
+    <<: *serve
+    ports: ["8105:8000"]
+    environment: *env
+    volumes:
+      - models:/app/models
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+
+  monitor:
+    <<: *serve
+    command: ["pdm-monitor"]
+    environment:
+      <<: *env
+      MONITOR_INTERVAL_S: "20"
+    volumes: [models:/app/models]
+    healthcheck: {disable: true}
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+
+  retrain:
+    <<: *train
+    command: ["pdm-retrain"]
+    environment: *env
+    volumes:
+      - models:/app/models
+      - ./data/public:/app/data/public:ro
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+
+  web:
+    build: {context: frontend, args: {NEXT_PUBLIC_API_URL: "http://localhost:8105"}}
+    image: pdm-web:latest
+    ports: ["3105:3000"]
+    depends_on:
+      api: {condition: service_healthy}
+
+  simulator:
+    <<: *serve
+    profiles: [sim]
+    entrypoint: ["pdm-simulate", "--api", "http://api:8000"]
+    command: ["--scenario", "none"]
+    environment: *env
+    volumes:
+      - ./data/public:/app/data/public:ro
+    healthcheck: {disable: true}
+    depends_on:
+      api: {condition: service_healthy}
+
+volumes:
+  pgdata:
+  mlflow:
+  models:
